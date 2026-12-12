@@ -55,9 +55,16 @@ weatherForm.addEventListener("submit", async (event) => {
   weatherSubmitButton.textContent = "Loading…";
 
   try {
-    const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`, {
+    const response = await fetch(`../../api/weather?city=${encodeURIComponent(city)}`, {
       headers: { Accept: "application/json" },
     });
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      showWeatherStatus(
+        "Weather search needs the Node API backend. GitHub Pages cannot run this API; deploy it to Render.",
+        "error",
+      );
+      return;
+    }
     const data = await response.json();
 
     if (!response.ok) {
