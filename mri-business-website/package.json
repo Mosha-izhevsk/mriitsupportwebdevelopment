@@ -1,0 +1,13 @@
+{
+  "name": "mri-it-support-web-development",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check scripts/weather.js && node --check scripts/todo-list.js"
+  }
+}

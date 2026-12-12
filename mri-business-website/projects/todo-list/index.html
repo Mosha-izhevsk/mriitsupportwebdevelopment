@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a34">
+    <meta name="description" content="A simple to-do list demo that saves tasks in your browser.">
+    <meta name="robots" content="noindex,follow">
+    <title>To-Do List Demo | MRI IT Support & Web Design</title>
+    <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/globals.css">
+    <script src="/scripts/todo-list.js" defer></script>
+  </head>
+  <body class="demo-page">
+    <header class="demo-header">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to website</a>
+      <span class="demo-brand">MRI / PROJECTS</span>
+    </header>
+    <main class="demo-main todo-main">
+      <header class="demo-intro">
+        <p class="eyebrow">Browser app demo</p>
+        <h1>To-do list</h1>
+        <p>Organize your tasks and keep them saved in this browser.</p>
+      </header>
+      <section class="demo-panel todo-panel" aria-labelledby="todo-title">
+        <h2 id="todo-title" class="visually-hidden">Your to-do list</h2>
+        <form id="todo-form" class="search-form">
+          <label for="todo-input">New task</label>
+          <div class="form-row">
+            <input id="todo-input" name="task" type="text" maxlength="180" placeholder="Add a new task..." autocomplete="off" required>
+            <button class="button button-primary" type="submit">Add task</button>
+          </div>
+        </form>
+        <p class="demo-status" id="todo-status" role="status" aria-live="polite"></p>
+        <section class="task-panel" aria-labelledby="task-list-title">
+          <div class="task-heading">
+            <h2 id="task-list-title">Your tasks</h2>
+            <p id="task-count" class="task-count"></p>
+          </div>
+          <p id="todo-empty" class="empty-state">No tasks yet. Add one to get started!</p>
+          <ul id="task-list" class="task-list"></ul>
+          <div id="task-summary" class="task-summary" hidden>
+            <span id="task-total"></span>
+            <span id="task-completed"></span>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="demo-footer"><span>Tasks are stored only in this browser.</span><a href="/">MRI IT Support &amp; Web Design</a></footer>
+  </body>
+</html>

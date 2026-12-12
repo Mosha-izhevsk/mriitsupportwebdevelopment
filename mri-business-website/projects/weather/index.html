@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a34">
+    <meta name="description" content="Check current weather conditions for a city.">
+    <meta name="robots" content="noindex,follow">
+    <title>Weather Demo | MRI IT Support & Web Design</title>
+    <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/globals.css">
+    <script src="/scripts/weather.js" defer></script>
+  </head>
+  <body class="demo-page weather-page">
+    <header class="demo-header">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to website</a>
+      <span class="demo-brand">MRI / PROJECTS</span>
+    </header>
+    <main class="demo-main weather-main">
+      <header class="demo-intro">
+        <p class="eyebrow">API-powered demo</p>
+        <h1>Weather lookup</h1>
+        <p>Check current conditions and temperatures for a city.</p>
+      </header>
+      <section class="demo-panel weather-panel" aria-labelledby="weather-search-title">
+        <h2 id="weather-search-title" class="visually-hidden">Search weather by city</h2>
+        <form id="weather-form" class="search-form">
+          <label for="weather-city">City</label>
+          <div class="form-row">
+            <input id="weather-city" name="city" type="search" maxlength="100" placeholder="For example, Polokwane" autocomplete="off" required>
+            <button class="button button-primary" id="weather-submit" type="submit">Search</button>
+          </div>
+        </form>
+        <p class="demo-status" id="weather-status" role="status" aria-live="polite"></p>
+        <article class="weather-result" id="weather-result" data-condition="default" hidden>
+          <header class="weather-heading">
+            <div>
+              <p class="result-kicker">CURRENT CONDITIONS</p>
+              <h2 id="weather-location"></h2>
+            </div>
+            <img id="weather-icon" src="" alt="" width="96" height="96" hidden>
+          </header>
+          <div class="temperature-row">
+            <p class="temperature" id="weather-temperature"></p>
+            <p class="weather-description" id="weather-description"></p>
+          </div>
+          <dl class="weather-stats">
+            <div><dt>Feels like</dt><dd id="weather-feels"></dd></div>
+            <div><dt>Humidity</dt><dd id="weather-humidity"></dd></div>
+            <div><dt>Wind speed</dt><dd id="weather-wind"></dd></div>
+          </dl>
+        </article>
+      </section>
+    </main>
+    <footer class="demo-footer"><span>Built with HTML, CSS &amp; JavaScript</span><a href="/">MRI IT Support &amp; Web Design</a></footer>
+  </body>
+</html>
