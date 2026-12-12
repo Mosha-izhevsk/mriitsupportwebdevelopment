@@ -30,7 +30,7 @@ GitHub stores the source; it does not run the Node server. This project includes
 3. Enter `OPENWEATHER_API_KEY` as a private value when Render prompts for it.
 4. If you add a custom domain, set `SITE_URL` to its canonical HTTPS origin.
 
-GitHub Actions runs `npm run check` on pushes and pull requests. A static-only host such as GitHub Pages cannot run the weather API; it would need a separate backend.
+GitHub Actions runs `npm run check` on pushes and pull requests. GitHub Pages can serve the site and to-do demo, but it cannot run the weather API; deploy the Node server to Render for weather search. Asset paths are relative so the site also works under a GitHub Pages repository URL.
 
 The weather API has a per-process limit of 30 requests per minute per client address. Multi-instance deployments should also apply rate limiting at their trusted edge or use a shared limiter.
 
